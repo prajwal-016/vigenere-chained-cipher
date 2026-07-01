@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F0E6" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>ChainCrypt — Chained Vigenère Cipher Tool</title>
+    <meta name="description" content="ChainCrypt is a custom chained Vigenère cipher encryption and decryption tool built with vanilla JavaScript." />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Fonts: Fraunces (display serif) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+
+    <!-- ── Header ── -->
+    <header>
+      <div class="nav-inner">
+        <a class="nav-logo" href="#">
+          <div class="nav-logo-icon">🔐</div>
+          <span class="nav-logo-text">ChainCrypt</span>
+        </a>
+        <div class="nav-badge">
+          <span>Vigenère Cipher</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Toast ── -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ── Main ── -->
+    <main>
+      <div class="container">
+
+        <!-- Hero -->
+        <section class="hero">
+          <div class="eyebrow">Custom Encryption Tool</div>
+          <h1 class="hero-title">
+            Encrypt with a
+            <span>chained</span>
+            cipher.
+          </h1>
+          <p class="hero-sub">
+            A password-driven, chained Vigenère cipher — each character's
+            encryption feeds into the next, making patterns harder to crack.
+          </p>
+        </section>
+
+        <!-- Section Heading -->
+        <div class="section-header">
+          <span class="eyebrow">Try it now</span>
+          <h2 class="section-title">Encrypt &amp; decrypt your message</h2>
+        </div>
+
+        <!-- Cards -->
+        <div class="cards-grid">
+
+          <!-- ── Encrypt Card ── -->
+          <div class="card" id="encrypt-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-index">01</span>
+                <h2 class="card-title">Encrypt</h2>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="encryptPassword">Password</label>
+              <input
+                type="password"
+                id="encryptPassword"
+                placeholder="Enter a secret password"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field">
+              <label for="plainText">Plaintext</label>
+              <textarea
+                id="plainText"
+                rows="4"
+                placeholder="Type your message here…"
+              ></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn-primary" onclick="encryptText()" id="btn-encrypt">
+                🔒 Encrypt Message
+              </button>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="field">
+              <label for="cipherOutput">Ciphertext</label>
+              <textarea id="cipherOutput" rows="4" readonly placeholder="Your encrypted output will appear here…"></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn-copy" onclick="copyCipher()" id="btn-copy-cipher">
+                📋 Copy Ciphertext
+              </button>
+            </div>
+          </div>
+
+          <!-- ── Decrypt Card ── -->
+          <div class="card" id="decrypt-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-index">02</span>
+                <h2 class="card-title">Decrypt</h2>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="decryptPassword">Password</label>
+              <input
+                type="password"
+                id="decryptPassword"
+                placeholder="Enter the same password"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field">
+              <label for="cipherInput">Ciphertext</label>
+              <textarea
+                id="cipherInput"
+                rows="4"
+                placeholder="Paste your ciphertext here…"
+              ></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn-primary" onclick="decryptText()" id="btn-decrypt">
+                🔓 Decrypt Message
+              </button>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="field">
+              <label for="plainOutput">Plaintext</label>
+              <textarea id="plainOutput" rows="4" readonly placeholder="Your decrypted message will appear here…"></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn-copy" onclick="copyPlain()" id="btn-copy-plain">
+                📋 Copy Plaintext
+              </button>
+            </div>
+          </div>
+
+        </div><!-- /cards-grid -->
+      </div><!-- /container -->
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer>
+      <span class="footer-label">Contact</span>
+
+      <a
+        class="footer-link"
+        href="https://www.linkedin.com/in/prajwal-k-c-75120235a"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+
+      <a
+        class="footer-link"
+        href="mailto:prajwalprajju705@gmail.com"
+        aria-label="Email"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20 4H4C2.897 4 2 4.897 2 6v12c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zm0 2-8 5-8-5h16zm0 12H4V8.868l8 5 8-5V18z"/>
+        </svg>
+        Email
+      </a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
